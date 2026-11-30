@@ -347,6 +347,21 @@ app.put("/books/:isbn/copies/:copyNo/rent", async (req, res) => {
   }
 });
 
+app.put('/books/:isbn/copies/:copyNo/return', async (req, res) => {
+  const { error, value } = copySchema.validate(req.params);
+  if (error) return res.status(400).json({ error: error.details[0].message });
+  try {
+    const available = await checkAvailable(value.isbn, value.copyNo);
+    if (available === null) return res.status(404).json({ error: 'Not found' });
+    if (available === true) return res.status(409).json({ error: 'Copy is not rented' });
+    await markReturned(value.isbn, value.copyNo);
+    res.status(200).json({ ISBN: value.isbn, copyNo: value.copyNo, Status: 'D' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 app.listen(3000, () => {
   //Testing commit and push
   console.log("bookcat-api listening on http://localhost:$(port)");
