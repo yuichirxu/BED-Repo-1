@@ -2,6 +2,10 @@ const express = require("express");
 const sql = require("mssql"); // new line
 const app = express();
 const Joi = require("joi");
+const copySchema = Joi.object({
+  isbn: Joi.string().length(10).required(),
+  copyNo: Joi.number().integer().min(1).required(),
+});
 app.use(express.json());
 
 const dbConfig = {
