@@ -137,6 +137,28 @@ app.get("/books", async (req, res) => {
   }
 });
 
+// GET one book by ISBN
+app.get("/books/:isbn", async (req, res) => {
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+    const request = connection.request();
+    request.input("isbn", sql.Char(10), req.params.isbn);
+    const result = await request.query(
+      "SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book WHERE ISBN = @isbn",
+    );
+    if (result.recordset.length === 0) {
+      return res.status(404).json({ error: "Not found" });
+    }
+    res.status(200).json(result.recordset[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  } finally {
+    if (connection) await connection.close();
+  }
+});
+
 app.listen(3000, () => {
   //Testing commit and push
   console.log("bookcat-api listening on http://localhost:$(port)");
