@@ -295,6 +295,22 @@ async function checkAvailable(isbn, copyNo) {
   }
 }
 
+async function markRented(isbn, copyNo) {
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+    await connection
+      .request()
+      .input("isbn", sql.Char(10), isbn)
+      .input("copyNo", sql.TinyInt, copyNo)
+      .query(
+        "UPDATE BookCopy SET Status = 'M' WHERE ISBN = @isbn AND CopyNo = @copyNo",
+      );
+  } finally {
+    if (connection) await connection.close();
+  }
+}
+
 app.listen(3000, () => {
   //Testing commit and push
   console.log("bookcat-api listening on http://localhost:$(port)");
