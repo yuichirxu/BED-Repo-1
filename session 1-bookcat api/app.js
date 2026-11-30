@@ -1,6 +1,7 @@
 const express = require("express");
 const sql = require("mssql"); // new line
 const app = express();
+app.use(express.json());
 
 const dbConfig = {
   server: "localhost",
