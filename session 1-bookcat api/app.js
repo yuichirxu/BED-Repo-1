@@ -311,6 +311,22 @@ async function markRented(isbn, copyNo) {
   }
 }
 
+app.put("/books/:isbn/copies/:copyNo/rent", async (req, res) => {
+  const isbn = req.params.isbn;
+  const copyNo = parseInt(req.params.copyNo);
+  try {
+    const available = await checkAvailable(isbn, copyNo);
+    if (available === null) return res.status(404).json({ error: "Not found" });
+    if (available === false)
+      return res.status(409).json({ error: "Copy is already rented" });
+    await markRented(isbn, copyNo);
+    res.status(200).json({ ISBN: isbn, copyNo: copyNo, Status: "M" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 app.listen(3000, () => {
   //Testing commit and push
   console.log("bookcat-api listening on http://localhost:$(port)");
