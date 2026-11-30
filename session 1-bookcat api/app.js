@@ -126,18 +126,24 @@ app.get("books/:isbn/copies/:copyNo", async (req, res) => {
   res.send("Get book and copyNo");
 });
 
-// GET all books
+// GET all books (REPLACED)
 app.get("/books", async (req, res) => {
+  const { title } = req.query;
   let connection;
   try {
     connection = await sql.connect(dbConfig);
-    const result = await connection
-      .request()
-      .query("SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book");
+    const request = connection.request();
+    let query =
+      "SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book";
+    if (title) {
+      query += " WHERE Title LIKE '%' + @title + '%'";
+      request.input("title", sql.VarChar(200), title);
+    }
+    const result = await request.query(query);
     res.status(200).json(result.recordset);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Database error" });
+    res.status(500).json({ error: "Server error" });
   } finally {
     if (connection) await connection.close();
   }
