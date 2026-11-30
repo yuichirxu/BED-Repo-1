@@ -325,7 +325,7 @@ async function markReturned(isbn, copyNo) {
       .input("isbn", sql.Char(10), isbn)
       .input("copyNo", sql.TinyInt, copyNo)
       .query(
-        "UPDATE BookCopy SET Stauts = 'D' WHERE ISBN = @isbn AND CopyNo = @copyNo",
+        "UPDATE BookCopy SET Status = 'D' WHERE ISBN = @isbn AND CopyNo = @copyNo",
       );
   } finally {
     if (connection) await connection.close();
