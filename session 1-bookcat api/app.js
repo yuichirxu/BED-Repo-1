@@ -83,7 +83,7 @@ app.get("/authors/:id", async (req, res) => {
   }
 });
 
-// POST a new author
+// POST new author
 app.post("/authors", async (req, res) => {
   let connection;
   try {
@@ -103,7 +103,7 @@ app.post("/authors", async (req, res) => {
   }
 });
 
-// PUT: change an author's name
+// PUT, change an author's name
 app.put("/authors/:id", async (req, res) => {
   const authorId = parseInt(req.params.id);
   if (isNaN(authorId)) {
@@ -130,7 +130,7 @@ app.put("/authors/:id", async (req, res) => {
   }
 });
 
-// DELETE an author
+// DELETE author
 app.delete("/authors/:id", async (req, res) => {
   const authorId = parseInt(req.params.id);
   if (isNaN(authorId)) {
@@ -156,7 +156,7 @@ app.delete("/authors/:id", async (req, res) => {
   }
 });
 
-// GET all books (REPLACED)
+// GET all books
 app.get("/books", async (req, res) => {
   const { title } = req.query;
   let connection;
@@ -201,7 +201,7 @@ app.get("/books/:isbn", async (req, res) => {
   }
 });
 
-// POST a new book and its author, in one transaction
+// POST a new book and its author
 app.post("/books", async (req, res) => {
   const { isbn, title, yearPublish, publisherId, bookCat, authorId } = req.body;
   let connection;
