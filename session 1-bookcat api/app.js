@@ -8,14 +8,7 @@ const copySchema = Joi.object({
 });
 app.use(express.json());
 
-const dbConfig = {
-  server: "localhost",
-  port: 1433,
-  database: "NPBookstore",
-  user: "Sarah",
-  password: "aliceinchains",
-  options: { trustServerCertificate: true },
-};
+const dbConfig = require("./dbConfig");
 
 app.get("/db-test", async (req, res) => {
   let connection;
