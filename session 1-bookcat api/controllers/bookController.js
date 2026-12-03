@@ -29,7 +29,7 @@ async function getBookByIsbn(req, res) {
 // POST /books  (a book and its author, in one transaction)
 async function createBook(req, res) {
   try {
-    const newBook = await bookModel.createBookWithAuthor(req.body);
+    const newBook = await bookModel.createBook(req.body);
     res.status(201).json(newBook);
   } catch (err) {
     console.error(err);

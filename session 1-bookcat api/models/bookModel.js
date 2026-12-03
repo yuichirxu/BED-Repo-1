@@ -38,7 +38,7 @@ async function getBookByIsbn(isbn) {
 }
 
 // Insert a Book row and its BookAuthor row in one transaction
-async function createBookWithAuthor(book) {
+async function createBook(book) {
   const { isbn, title, yearPublish, publisherId, bookCat, authorId } = book;
   let connection;
   let transaction;
@@ -81,4 +81,4 @@ async function createBookWithAuthor(book) {
   }
 }
 
-module.exports = { getAllBooks, getBookByIsbn, createBookWithAuthor };
+module.exports = { getAllBooks, getBookByIsbn, createBook };
